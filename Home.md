@@ -17,4 +17,4 @@ ActivityPub proporciona dos capas:
 
 # Objetos
 
-Cada objeto en Roar es una instancia de la clase RObject, la cual tienen dos atributos: id y tipo, ambas cadenas de caracteres. El id es un identificador único para cada objeto y el tipo se referiere al tipo del objeto  
+Cada objeto en Roar es una instancia de la clase RObject, la cual tiene dos atributos: id y tipo, ambas cadenas de caracteres. El id es un identificador único para cada objeto y el tipo se referiere al tipo del objeto  
