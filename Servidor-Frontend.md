@@ -1,1 +1,1 @@
-La interfaz visual del proyecto está desarrollada en Angular. 
+La interfaz visual del proyecto está desarrollada utilizando el framework de 
