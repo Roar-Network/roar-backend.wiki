@@ -1,0 +1,1 @@
+La interfaz visual del proyecto está desarrollada en Angular. 
