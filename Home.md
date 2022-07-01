@@ -6,3 +6,15 @@ La red social Roar está compuesta por los siguientes tipos de servidores:
 - Servidor API: Ese tipo de servidor implementa la lógica del negocio de la aplicación. Conecta el frontend de la red social con el backend de la misma
 - Sevidor Frontend: Implementa la interfaz visual.
 
+# Protocolo utilizado
+
+El protocolo utilizado para la implementación de este proyecto es una adaptación del protocolo ActivityPub que es un protocolo de red social descentralizado basado en el formato de datos [ [ActivityStreams](https://www.w3.org/TR/activitypub/#bib-ActivityStreams) ] 2.0. Proporciona una API de cliente a servidor para crear, actualizar y eliminar contenido, así como una API federada de servidor a servidor para enviar notificaciones y contenido.
+
+ActivityPub proporciona dos capas:
+
+- Un protocolo de federación de servidor a servidor (para que los sitios web descentralizados puedan compartir información)
+- Un protocolo de cliente a servidor (para que los usuarios, incluidos los usuarios del mundo real, los bots y otros procesos automatizados, puedan comunicarse con ActivityPub usando sus cuentas en servidores, desde un teléfono, escritorio, aplicación web o lo que sea)
+
+# Objetos
+
+Cada objeto en Roar es una instancia de la clase RObject, los cuales tienen dos atributos: id y tipo, ambas cadenas de caracteres. El id es un identificador único para cada objeto y el tipo se referiere al tipo del objeto  
