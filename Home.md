@@ -37,3 +37,17 @@ Cada
 La lista distribuida es una variante de lista la cual distribuye sus elementos por los servidores disponibles en el sistema. Esta se utiliza funadalmente para la bandeja de entrada, la bandeja de salida y la lista de publicaciones que le gustaron a un usuario. La bandeja de salida contiene todas las actividades que ha realizado un usuario en el sistema y la bandeja de entrada contiene las actividaedes que le han llegado al usuario por parte de los usuarios a los que sigue.
 
 La idea de tener una lista es para conservar el orden en que las actividades 
+
+## Actor
+Esta clase describe básicamente a los usuarios en la red, que son quienes pueden interactuar con la misma. 
+Cada actor tiene:
+ -`id`: Alias del usuario. Este debe ser único dentro de toda la red.
+ -`inbox`: Contiene los `posts` que han creado o compartido los ususarios que este usuari sigue.
+ -`outbox`: Contiene los `posts` que ha creado o compartido el ususario.
+ -`following`: Lista de todos los usuarios seguidos por el usuario.
+ -`followers`: Lista de todos los usuarios que siguen  al usuario.
+ -`user_name`: Nombre de usuario
+ -`hashed_password`: Hash de la contraseña
+ -`a1`: Hash de la respuesta a la pregunta de seguridad 1
+ -`a2`: Hash de la respuesta a la pregunta de seguridad 1
+ -`preferences`: Categorías que prefiere el usuario
