@@ -7,10 +7,10 @@
 ## `Daemon de backend`
 Se encuentra en el `puerto 8002`
 presenta 4 `chord_rings`:
- -`Actors`: `DHT` con todos los usuarios activos de la red social.
- -`Inboxes`: `DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que recibe cada usuario. Esto serían los `posts` publicados y compartidos por los usuarios que dicho usuario sigue.
- -`Outboxes`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que envía y comparte cada usuario. 
- -`Posts`: `DHT` con todos los post que se han creado en la red social.
+ * `Actors`: `DHT` con todos los usuarios activos de la red social.
+ * `Inboxes`: `DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que recibe cada usuario. Esto serían los `posts` publicados y compartidos por los usuarios que dicho usuario sigue.
+ * `Outboxes`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que envía y comparte cada usuario. 
+ * `Posts`: `DHT` con todos los post que se han creado en la red social.
 
 `Notify_system` Cada equipo de la red pasado determinado tiempo recorre la lista de `ip` que tiene guardada y le pide a los equipos a los que corresponden esas `ip` que den la lista de `ip` conocidos por ellos para unirlos a la suya.
 
@@ -23,3 +23,7 @@ Se utilizó un protocolo HTTP y para enviar la información delicada (contraseñ
  2. Con la llave pública se encripta la información en javascript con el uso de `forge` y esta información cifrada se envía al servidor a través de la rDaemon de backended.
  3. Con la llave privada se, en la API se desencripta la información y se guarda en hash de esta en los datos de cada usuario. 
 La llave privada solo existe de forma local en la API
+
+Cuando el usuario inicia sesión se le envía la contraseña a la api y se compara su hash con el que está guardado da un `token` que dura 30 minutos y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
+
+Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de seguridad que se respondió cuando creó la cuenta
