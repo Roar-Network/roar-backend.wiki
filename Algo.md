@@ -26,4 +26,4 @@ La llave privada solo existe de forma local en la API
 
 Cuando el usuario inicia sesión se le envía la contraseña a la api y se compara su hash con el que está guardado da un `token` que dura 30 minutos y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
 
-Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de seguridad que se respondió cuando creó la cuenta
+Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de seguridad que respondió cuando creó la cuenta
