@@ -1,0 +1,25 @@
+`/system_network` mediante esta se le pregunta a cada equipo conectado en la red a qué equipos de la red conoce de esta forma cada equipo va guardando todos los equipos de la red y en caso de desconexión de alguno puede reestablecerse la conexión entre los restantes.
+
+`unicast` el equipo se conecta directamente a un equipo del cual conoce su `ip`
+
+`broadcast` se envía un paquete de datos a toda la subred y se guardan los `ip` que responden a este
+
+## `Daemon de backend`
+Se encuentra en el `puerto 8002`
+presenta 4 `chord_rings`:
+ -`Actors`: `DHT` con todos los usuarios activos de la red social.
+ -`Inboxes`: `DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que recibe cada usuario. Esto serían los `posts` publicados y compartidos por los usuarios que dicho usuario sigue.
+ -`Outboxes`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que envía y comparte cada usuario. 
+ -`Posts`: `DHT` con todos los post que se han creado en la red social.
+
+`Notify_system` Cada equipo de la red pasado determinado tiempo recorre la lista de `ip` que tiene guardada y le pide a los equipos a los que corresponden esas `ip` que den la lista de `ip` conocidos por ellos para unirlos a la suya.
+
+`check_chord_rings` Cada vez que se levanta un servidor recorre cada `chord_node` tratando de conectar un nodo nuevo según las `ip` que se consiguieron por `unicast` o `broadcast`
+
+`Daemon API`
+Se encuentra en el `puerto 32020`
+Se utilizó un protocolo HTTP y para enviar la información delicada (contraseñas y preguntas de seguridad) se encriptó la misma mediante RSA como se explica a continuación:
+ 1. Se generaron la llave pública y la privada mediante la biblioteca `pycriptodomex`
+ 2. Con la llave pública se encripta la información en javascript con el uso de `forge` y esta información cifrada se envía al servidor a través de la rDaemon de backended.
+ 3. Con la llave privada se, en la API se desencripta la información y se guarda en hash de esta en los datos de cada usuario. 
+La llave privada solo existe de forma local en la API
