@@ -41,13 +41,13 @@ La idea de tener una lista es para conservar el orden en que las actividades
 ## Actor
 Esta clase describe básicamente a los usuarios en la red, que son quienes pueden interactuar con la misma. 
 Cada actor tiene:
- -`id`: Alias del usuario. Este debe ser único dentro de toda la red.
- -`inbox`: Contiene los `posts` que han creado o compartido los ususarios que este usuari sigue.
- -`outbox`: Contiene los `posts` que ha creado o compartido el ususario.
- -`following`: Lista de todos los usuarios seguidos por el usuario.
- -`followers`: Lista de todos los usuarios que siguen  al usuario.
- -`user_name`: Nombre de usuario
- -`hashed_password`: Hash de la contraseña
- -`a1`: Hash de la respuesta a la pregunta de seguridad 1
- -`a2`: Hash de la respuesta a la pregunta de seguridad 1
- -`preferences`: Categorías que prefiere el usuario
+* `id`: Alias del usuario. Este debe ser único dentro de toda la red.
+* `inbox`: Contiene los `posts` que han creado o compartido los ususarios que este usuari sigue.
+* `outbox`: Contiene los `posts` que ha creado o compartido el ususario.
+* `following`: Lista de todos los usuarios seguidos por el usuario.
+* `followers`: Lista de todos los usuarios que siguen  al usuario.
+* `user_name`: Nombre de usuario
+* `hashed_password`: Hash de la contraseña
+* `a1`: Hash de la respuesta a la pregunta de seguridad 1
+* `a2`: Hash de la respuesta a la pregunta de seguridad 1
+* `preferences`: Categorías que prefiere el usuario
