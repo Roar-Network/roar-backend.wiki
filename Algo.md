@@ -16,7 +16,7 @@ presenta 4 `chord_rings`:
 
 `check_chord_rings` Cada vez que se levanta un servidor recorre cada `chord_node` tratando de conectar un nodo nuevo según las `ip` que se consiguieron por `unicast` o `broadcast`
 
-`Daemon API`
+##`Daemon API`
 Se encuentra en el `puerto 32020`
 Se utilizó un protocolo HTTP y para enviar la información delicada (contraseñas y preguntas de seguridad) se encriptó la misma mediante RSA como se explica a continuación:
  1. Se generaron la llave pública y la privada mediante la biblioteca `pycriptodomex`
