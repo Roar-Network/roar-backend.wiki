@@ -22,10 +22,10 @@ Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de se
 # `Daemon de backend`
 Se encuentra en el `puerto 8002`
 presenta 4 `chord nodes`:
- * `Actors`: `DHT` con todos los usuarios activos de la red social.
- * `Inboxes`: `DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que recibe cada usuario. Esto serían los `posts` publicados y compartidos por los usuarios que dicho usuario sigue.
- * `Outboxes`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que envía y comparte cada usuario. 
- * `Posts`: `DHT` con todos los post que se han creado en la red social.
+ * `ACTORS`: nodo de un `DHT` que contiene los usuarios activos de la red social correspondientes a ese nodo.
+ * `INBOXES`: nodo de un `DHT` que contiene las inboxes de los usuarios correspondientes a ese nodo.
+ * `OUTBOXES`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `actividades` que realiza  cada usuario. 
+ * `POSTS`: `DHT` con todos los post que se han creado en la red social.
 
 `Notify_system` Cada equipo de la red pasado determinado tiempo recorre la lista de `ip` que tiene guardada y le pide a los equipos a los que corresponden esas `ip` que den la lista de `ip` conocidos por ellos para unirlos a la suya.
 
