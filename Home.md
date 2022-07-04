@@ -30,13 +30,19 @@ Cada nodo de esta estructura tiene un diccionario en el cual se guardan sus elem
 
 La replicación funciona de la sigueinte forma:
 
-Cada 
+Cada nodo tiene una copia de los datos de su predecesor además de sus datos
 
 ### Lista distribuida
 
 La lista distribuida es una variante de lista la cual distribuye sus elementos por los servidores disponibles en el sistema. Esta se utiliza funadalmente para la bandeja de entrada, la bandeja de salida y la lista de publicaciones que le gustaron a un usuario. La bandeja de salida contiene todas las actividades que ha realizado un usuario en el sistema y la bandeja de entrada contiene las actividaedes que le han llegado al usuario por parte de los usuarios a los que sigue.
 
-La idea de tener una lista es para conservar el orden en que las actividades 
+La idea de tener una lista es para conservar el orden en que las actividades y se decidió que fuera distribuida pues la información a guradar podía ser demasiada. 
+ 
+La estructura consiste en una lista circular doblemente enlazada que mantiene el funcionamiento de una `linked list`. Para esto solo se guardan referencias al primer y último nodo de la lista y estos a su ves guardan referencia de su antecesor y sucesor (de esta forma para cada nodo). Y cada nodo guarda los datos de su predecesor además de los suyos,
+
+A la hora de almacenar información se guardarán en el primer nodo que tenga espacio de izquierda a derecha. En caso de que todos estén llenos se procede a ampliar la capacidad de cada nodo y se volverá a guardar a partir del primero.
+
+En caso de desconexión de un nodo se tomará el último nodo y si está vacío este ocupará su lugar copiando los datos de este. Si el último nodo tiene datos se amplia la capacidad de todos los nodos y se distribuyen los datos entre toda la lista.
 
 ## Actor
 Esta clase describe básicamente a los usuarios en la red, que son quienes pueden interactuar con la misma. 
