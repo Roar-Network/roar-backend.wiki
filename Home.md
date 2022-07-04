@@ -26,22 +26,22 @@ Una colección es un RObject que permite guardar otros RObjects de forma distrbu
 ### DHT
 Una de las colecciones implementadas fue un DHT (un diccionario distribuido). Esta estructura fue implementada según la bibliografia suministrada por los profesores.
 
-Cada nodo de esta estructura tiene un diccionario en el cual se guardan sus elementos, ademas de otro diccionario en el que guarda los elementos de su predecesor. Además contiene los id de su predecesor, sucesor y su segundo sucesor. Cuando un nodo no puede acceder a su sucesor tratara de contactar con su segundo sucesor. En caso de tampoco ser posible comenzará a iterar por su tabla de fingers tratando de conectarse a uno de esos nodos. Si el nodo pudo hacer contacto con su sucesor entonces se actualiza su segundo sucesor (pues este podría haber cambiado). El resto del funcionamiento de esta estructura, es fundalmente similar a como se describe en la bibliografía.
+Cada nodo de esta estructura tiene un diccionario en el cual se guardan sus elementos, ademas de otro diccionario en el que guarda los elementos de su predecesor. Además contiene los id de su predecesor, sucesor y su segundo sucesor. Cuando un nodo no puede acceder a su sucesor tratara de contactar con su segundo sucesor. En caso de tampoco ser posible comenzará a iterar por su tabla de fingers tratando de conectarse a uno de esos nodos. Si el nodo pudo hacer contacto con su sucesor entonces se actualiza su segundo sucesor (pues este podría haber cambiado). El resto del funcionamiento de esta estructura, es fundamentalmente similar a como se describe en la bibliografía.
 
 ### Lista distribuida
 
-La lista distribuida es una variante de lista la cual distribuye sus elementos por los servidores disponibles en el sistema. Esta se utiliza funadalmente para la bandeja de entrada, la bandeja de salida y la lista de publicaciones que le gustaron a un usuario. La bandeja de salida contiene todas las actividades que ha realizado un usuario en el sistema y la bandeja de entrada contiene las actividaedes que le han llegado al usuario por parte de los usuarios a los que sigue.
+La lista distribuida es una variante de lista la cual distribuye sus elementos por los servidores disponibles en el sistema. Esta se utiliza para la bandeja de entrada y la bandeja de salida. La bandeja de salida contiene todas las actividades que ha realizado un usuario en el sistema y la bandeja de entrada contiene las actividades que le han llegado al usuario por parte de los usuarios a los que sigue.
 
-La idea de tener una lista es para conservar el orden en que las actividades y se decidió que fuera distribuida pues la información a guradar podía ser demasiada. 
+La idea de tener una lista es para conservar el orden en que las actividades se iban realizando y se decidió que fuera distribuida pues la información a guardar podía ser demasiado grande. 
  
-La estructura consiste en una lista circular doblemente enlazada que mantiene el funcionamiento de una `linked list`. Para esto solo se guardan referencias al primer y último nodo de la lista y estos a su ves guardan referencia de su antecesor y sucesor (de esta forma para cada nodo). Y cada nodo guarda los datos de su predecesor además de los suyos,
+La estructura consiste en una lista circular doblemente enlazada que mantiene el funcionamiento de una `linked list`. Para esto se guardan referencias al primer y último nodo de la lista y estos a su ves guardan referencia de su antecesor y sucesor (de esta forma para cada nodo). Y cada nodo guarda los datos de su predecesor además de los suyos.
 
-A la hora de almacenar información se guardarán en el primer nodo que tenga espacio de izquierda a derecha. En caso de que todos estén llenos se procede a ampliar la capacidad de cada nodo y se volverá a guardar a partir del primero.
+Los nodos tienen una capacidad limitada que puede aumentar con el tiempo. Para almacenar información existe una propiedad current que hace referencia al nodo que se está llenando actualmente. Cuando el nodo alcance su máximo de capacidad se pasa al siguiente. En caso de que todos estén llenos se procede a ampliar la capacidad de cada nodo y se irán corriendo los elementos hacia los primeros nodos de la lista.
 
-En caso de desconexión de un nodo se tomará el último nodo y si está vacío este ocupará su lugar copiando los datos de este. Si el último nodo tiene datos se amplia la capacidad de todos los nodos y se distribuyen los datos entre toda la lista.
+En caso de desconexión de un nodo se tomará el último nodo y si está vacío este ocupará su lugar copiando los datos del nodo caído desde el sucesor del nodo caído. Si el último nodo tiene datos se amplia la capacidad de todos los nodos y se distribuyen los datos como se explicó anteriormente.
 
 ## Actor
-Esta clase describe básicamente a los usuarios en la red, que son quienes pueden interactuar con la misma. 
+Esta clase describe a los usuarios en la red, que son quienes interactuan entre sí en la misma. 
 Cada actor tiene:
 * `id`: Alias del usuario. Este debe ser único dentro de toda la red.
 * `inbox`: Contiene los `posts` que han creado o compartido los ususarios que este usuari sigue.
