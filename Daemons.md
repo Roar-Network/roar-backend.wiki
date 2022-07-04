@@ -15,13 +15,13 @@ Se utilizó un protocolo `HTTP` y para enviar la información delicada (contrase
  3. Con la llave privada, en la `API` se desencripta la información y se guarda el `hash` de esta en los datos de cada usuario. 
 La llave privada solo existe de forma local en la `API`
 
-Cuando el usuario inicia sesión se le envía la contraseña a la `API` y se compara su `hash` con el que está guardado, a partir de esto se da un `token` que dura 30 minutos y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
+Cuando el usuario inicia sesión se le envía la contraseña a la `API` y se compara su `hash` con el que está guardado, a partir de esto se da un `token` que dura 24 horas y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
 
 Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de seguridad que respondió cuando creó la cuenta
 
 # `Daemon de backend`
 Se encuentra en el `puerto 8002`
-presenta 4 `chord_rings`:
+presenta 4 `chord nodes`:
  * `Actors`: `DHT` con todos los usuarios activos de la red social.
  * `Inboxes`: `DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que recibe cada usuario. Esto serían los `posts` publicados y compartidos por los usuarios que dicho usuario sigue.
  * `Outboxes`:`DHT` de `list collection`. Cada `Chord node` tiene una lista con los `posts` que envía y comparte cada usuario. 
