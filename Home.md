@@ -21,7 +21,7 @@ Cada objeto en Roar es una instancia de la clase RObject, la cual tiene dos atri
 
 ## Colecciones
 
-Una colección es un RObject que permite guardar otros RObjects de forma distrbuida entre los diferentes servidores backend. Los objetos de este tipo cuentan con métodos para agregar y remover objetos y una propiedad para listar los objetos guardados en la colección.
+Una colección es un RObject que permite guardar otros RObjects de forma distrbuida entre los diferentes servidores backend. Los objetos de este tipo cuentan con métodos para agregar y remover objetos.
 
 ### DHT
 Una de las colecciones implementadas fue un DHT (un diccionario distribuido). Esta estructura fue implementada según la bibliografia suministrada por los profesores.
