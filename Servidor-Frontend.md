@@ -1,1 +1,0 @@
-La interfaz visual del proyecto está desarrollada utilizando el framework de 
