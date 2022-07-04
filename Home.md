@@ -76,16 +76,16 @@ Consiste en las actividades que puede realizar un usuario en la aplicación
  * `replies`: `posts` que responden a este `post`.
 
 ### DeleteActivity
- Consiste en la actividad de eliminar. En este caso un eliminar un `post`. Esta consta de:
-  * `obj`: El `post` que se elimina.
+Consiste en la actividad de eliminar. En este caso un eliminar un `post`. Esta consta de:
+* `obj`: El `post` que se elimina.
 
 ### FollowActivity
-  Consiste en la actividad de seguir a un usuario. Esta consta de:
-   * `actor`: Usuario que se sigue.
+Consiste en la actividad de seguir a un usuario. Esta consta de:
+* `actor`: Usuario que se sigue.
 
 ### UnfollowActivity
-   Consiste en la actividad dejar de seguir a un usuario. Esta consta de:
-    * `actor`: Usuario que se deja de seguir.
+Consiste en la actividad dejar de seguir a un usuario. Esta consta de:
+* `actor`: Usuario que se deja de seguir.
 
 ### LikeActivity
   Consiste en la actividad dar like a un `post`. Esta consta de:
