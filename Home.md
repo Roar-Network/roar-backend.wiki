@@ -88,9 +88,9 @@ Consiste en las actividades que puede realizar un usuario en la aplicación
     * `actor`: Usuario que se deja de seguir.
 
 ### LikeActivity
-    Consiste en la actividad dar like a un `post`. Esta consta de:
-     * `obj`: `post` al que se le da like.
-     * `actor`: Usuario que da like.
+  Consiste en la actividad dar like a un `post`. Esta consta de:
+* `obj`: `post` al que se le da like.
+* `actor`: Usuario que da like.
 
 ### UnlikeActivity(Activity)
     Consiste en la actividad quitar like a un `post`. Esta consta de:
