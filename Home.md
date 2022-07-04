@@ -51,3 +51,15 @@ Cada actor tiene:
 * `a1`: Hash de la respuesta a la pregunta de seguridad 1
 * `a2`: Hash de la respuesta a la pregunta de seguridad 1
 * `preferences`: Categorías que prefiere el usuario
+
+## Post
+Esta clase describe las publicaciones de un usuario. Cada `post` tiene:
+* `id`: Identificador del `post`
+* `author`: Usuario que creó el `post`
+* `content`: Texto del `post`
+* `published`: Momento en que fue publicado
+* `reply`: En caso de ser respuesta a algún `post`, el `id` de este `post`
+* `likes`: Conjunto de alias de los usuarios que han dado like al `post`
+* `shared`: Conjunto de aias de los usuarios que han compartido el `post`
+* `replies`: Conjunto de `id` de los post que respondan a este `post`
+* `cat_label`: Categoría con la que se clasifica este `post` mediante **machine learning** (Ver [Clasificador de Textos](https://github.com/Roar-Network/roar-recommender/wiki/Clasificador-de-textos#nuestro-clasificador)) por defecto tiene valor -1 que significa que no tiene clasificación (o que no se ajusta a las etiquetas que se usan para clasificar).
