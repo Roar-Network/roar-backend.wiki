@@ -9,13 +9,13 @@ Un equipo se puede conectar a la red de dos formas:
 * `broadcast` se envía un paquete de datos a toda la subred y se guardan los `ip` que responden a este
 
 ## Sobre la seguridad
-Se utilizó un protocolo HTTP y para enviar la información delicada (contraseñas y preguntas de seguridad) se encriptó la misma mediante el algoritmo RSA como se explica a continuación:
+Se utilizó un protocolo `HTTP` y para enviar la información delicada (contraseñas y preguntas de seguridad) se encriptó la misma mediante el algoritmo RSA como se explica a continuación:
  1. Se generaron la llave pública y la privada mediante la biblioteca `pycriptodomex`
- 2. Con la llave pública se encripta la información en javascript con el uso de `forge` y esta información cifrada se envía al servidor a través de la red.
- 3. Con la llave privada, en la API se desencripta la información y se guarda el hash de esta en los datos de cada usuario. 
-La llave privada solo existe de forma local en la API
+ 2. Con la llave pública se encripta la información en `javascript` con el uso de `forge` y esta información cifrada se envía al servidor a través de la red.
+ 3. Con la llave privada, en la `API` se desencripta la información y se guarda el `hash` de esta en los datos de cada usuario. 
+La llave privada solo existe de forma local en la `API`
 
-Cuando el usuario inicia sesión se le envía la contraseña a la api y se compara su hash con el que está guardado, a partir de esto se da un `token` que dura 30 minutos y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
+Cuando el usuario inicia sesión se le envía la contraseña a la `API` y se compara su `hash` con el que está guardado, a partir de esto se da un `token` que dura 30 minutos y durante este tiempo el usuario tiene la sesión activa. Una vez transcurrido, deberá iniciar sesión nuevamente.
 
 Si el usuario olvida su contraseña puede cambiarla mediante las preguntas de seguridad que respondió cuando creó la cuenta
 
