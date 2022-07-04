@@ -44,10 +44,10 @@ En caso de desconexión de un nodo se tomará el último nodo y si está vacío 
 Esta clase describe a los usuarios en la red, que son quienes interactuan entre sí en la misma. 
 Cada actor tiene:
 * `id`: Alias del usuario. Este debe ser único dentro de toda la red.
-* `inbox`: Contiene los `posts` que han creado o compartido los ususarios que este usuari sigue.
-* `outbox`: Contiene los `posts` que ha creado o compartido el ususario.
-* `following`: Lista de todos los usuarios seguidos por el usuario.
-* `followers`: Lista de todos los usuarios que siguen  al usuario.
+* `inbox`: Lista distribuida que contiene los `actividades` que han creado o compartido los usuarios que este usuario sigue.
+* `outbox`: Lista distribuida que contiene las `actividades` que ha realizado el usuario.
+* `following`: Conjunto de todos los usuarios seguidos por el usuario.
+* `followers`: Conjunto de todos los usuarios que siguen  al usuario.
 * `user_name`: Nombre de usuario
 * `hashed_password`: Hash de la contraseña
 * `a1`: Hash de la respuesta a la pregunta de seguridad 1
@@ -62,7 +62,7 @@ Esta clase describe las publicaciones de un usuario. Cada `post` tiene:
 * `published`: Momento en que fue publicado
 * `reply`: En caso de ser respuesta a algún `post`, el `id` de este `post`
 * `likes`: Conjunto de alias de los usuarios que han dado like al `post`
-* `shared`: Conjunto de aias de los usuarios que han compartido el `post`
+* `shared`: Conjunto de alias de los usuarios que han compartido el `post`
 * `replies`: Conjunto de `id` de los post que respondan a este `post`
 * `cat_label`: Categoría con la que se clasifica este `post` mediante **machine learning** (Ver [Clasificador de Textos](https://github.com/Roar-Network/roar-recommender/wiki/Clasificador-de-textos#nuestro-clasificador)) por defecto tiene valor -1 que significa que no tiene clasificación (o que no se ajusta a las etiquetas que se usan para clasificar).
 
