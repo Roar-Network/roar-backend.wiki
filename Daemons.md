@@ -1,6 +1,7 @@
 # `Daemon API`
 Se encuentra en el `puerto 32020`
-`/system_network` mediante esta se le pregunta a cada equipo conectado en la red a qué equipos de la red conoce de esta forma cada equipo va guardando todos los equipos de la red y en caso de desconexión de alguno puede reestablecerse la conexión entre los restantes.
+
+Se usa el `end_point` `/system_network` y mediante este se le pregunta a cada equipo conectado en la red a qué equipos de la red conoce de esta forma cada equipo va guardando todos los equipos de la red y en caso de desconexión de alguno puede reestablecerse la conexión entre los restantes.
 
 Un equipo se puede conectar a la red de dos formas:
 * `unicast` el equipo se conecta directamente a un equipo del cual conoce su `ip`
