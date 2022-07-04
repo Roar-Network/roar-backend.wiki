@@ -28,10 +28,6 @@ Una de las colecciones implementadas fue un DHT (un diccionario distribuido). Es
 
 Cada nodo de esta estructura tiene un diccionario en el cual se guardan sus elementos, ademas de otro diccionario en el que guarda los elementos de su predecesor. Además contiene los id de su predecesor, sucesor y su segundo sucesor. Cuando un nodo no puede acceder a su sucesor tratara de contactar con su segundo sucesor. En caso de tampoco ser posible comenzará a iterar por su tabla de fingers tratando de conectarse a uno de esos nodos. Si el nodo pudo hacer contacto con su sucesor entonces se actualiza su segundo sucesor (pues este podría haber cambiado). El resto del funcionamiento de esta estructura, es fundalmente similar a como se describe en la bibliografía.
 
-La replicación funciona de la sigueinte forma:
-
-Cada nodo tiene una copia de los datos de su predecesor además de sus datos
-
 ### Lista distribuida
 
 La lista distribuida es una variante de lista la cual distribuye sus elementos por los servidores disponibles en el sistema. Esta se utiliza funadalmente para la bandeja de entrada, la bandeja de salida y la lista de publicaciones que le gustaron a un usuario. La bandeja de salida contiene todas las actividades que ha realizado un usuario en el sistema y la bandeja de entrada contiene las actividaedes que le han llegado al usuario por parte de los usuarios a los que sigue.
