@@ -93,10 +93,10 @@ Consiste en las actividades que puede realizar un usuario en la aplicación
 * `actor`: Usuario que da like.
 
 ### UnlikeActivity(Activity)
-    Consiste en la actividad quitar like a un `post`. Esta consta de:
-     * `obj`: `post` al que se le quita el like.
-     * `actor`: Usuario que realiza la acción.
+Consiste en la actividad quitar like a un `post`. Esta consta de:
+* `obj`: `post` al que se le quita el like.
+* `actor`: Usuario que realiza la acción.
 
 ### ShareActivity(Activity)
-    Consiste en la actividad dar compartir a un `post`. Esta consta de:
-     * `obj_share`: `post` que se comparte.
+Consiste en la actividad dar compartir a un `post`. Esta consta de:
+* `obj_share`: `post` que se comparte.
