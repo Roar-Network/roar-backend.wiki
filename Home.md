@@ -63,3 +63,40 @@ Esta clase describe las publicaciones de un usuario. Cada `post` tiene:
 * `shared`: Conjunto de aias de los usuarios que han compartido el `post`
 * `replies`: Conjunto de `id` de los post que respondan a este `post`
 * `cat_label`: Categoría con la que se clasifica este `post` mediante **machine learning** (Ver [Clasificador de Textos](https://github.com/Roar-Network/roar-recommender/wiki/Clasificador-de-textos#nuestro-clasificador)) por defecto tiene valor -1 que significa que no tiene clasificación (o que no se ajusta a las etiquetas que se usan para clasificar).
+
+## Activity
+Consiste en las actividades que puede realizar un usuario en la aplicación
+### CreateActivity
+ Consiste en la actividad de crear. En este caso un crear o responder un `post`. Esta consta de:
+ * `actor`: Actor que creo la actividad.
+ * `obj`: `post` que se crea.
+ * `published`: Momento de publicación.
+ * `to`: A quién va dirigido el `post`.
+ * `replay`: En caso de ser respuesta de algún `post`, se guarda este.
+ * `replies`: `posts` que responden a este `post`.
+
+### DeleteActivity
+ Consiste en la actividad de eliminar. En este caso un eliminar un `post`. Esta consta de:
+  * `obj`: El `post` que se elimina.
+
+### FollowActivity
+  Consiste en la actividad de seguir a un usuario. Esta consta de:
+   * `actor`: Usuario que se sigue.
+
+### UnfollowActivity
+   Consiste en la actividad dejar de seguir a un usuario. Esta consta de:
+    * `actor`: Usuario que se deja de seguir.
+
+### LikeActivity
+    Consiste en la actividad dar like a un `post`. Esta consta de:
+     * `obj`: `post` al que se le da like.
+     * `actor`: Usuario que da like.
+
+### UnlikeActivity(Activity)
+    Consiste en la actividad quitar like a un `post`. Esta consta de:
+     * `obj`: `post` al que se le quita el like.
+     * `actor`: Usuario que realiza la acción.
+
+### ShareActivity(Activity)
+    Consiste en la actividad dar compartir a un `post`. Esta consta de:
+     * `obj_share`: `post` que se comparte.
